@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pinterest Launch OS™ – Pin Generator | 🖤 RE:BELLE™ Media</title>
+  <meta name="description" content="Live Pinterest Pin Mockup Generator (2:3 Pin), offline, exportierbar. 🖤 RE:BELLE™ Media" />
+  <meta name="theme-color" content="#003049" />
+  <meta name="robots" content="noindex,nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Allura&family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar__inner">
+      <div class="brand">
+        <span class="brand__heart">🖤</span>
+        <span class="brand__name"><span class="brand__re">RE:</span>BELLE™ Media</span>
+        <span class="brand__tag">Pinterest Launch OS™ • Pin Generator</span>
+      </div>
+      <div class="topbar__actions">
+        <a class="btn btn--ghost" href="https://www.newwomanintheshop.com/products/pinterest-blueprint%E2%84%A2-the-asset-workbook" target="_blank" rel="noopener">Zum Shop</a>
+        <button class="btn btn--ghost" id="btnAiPrompt" type="button">KI-Prompt</button>
+        <button class="btn btn--ghost" id="btnReset" type="button">Reset</button>
+        <button class="btn btn--primary" id="btnDownload" type="button">PNG downloaden</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero__copy">
+        <p class="kicker">Kein Canva-Zwang • Live Preview • Export ready</p>
+        <h1 class="h1">Dein Pin entsteht, während du tippst. <span class="h1__accent">So muss das.</span></h1>
+        <p class="lead">
+          Du gibst Hook, Benefit, CTA ein – die App baut dir live einen 2:3 Pinterest-Pin (1000×1500).
+          Und weil du die App gekauft hast: <b>Blueprint kostet dich nichts mehr</b> – du holst ihn mit Code.
+        </p>
+
+        <div class="meta">
+          <span class="pill">Offline</span>
+          <span class="pill">Auto-Fit Typo</span>
+          <span class="pill">Bild-Upload</span>
+          <span class="pill">PNG Export</span>
+        </div>
+
+        <div class="redeem">
+          <div class="redeem__left">
+            <div class="redeem__title">Blueprint gratis freischalten</div>
+            <div class="redeem__sub">Im Shop den Code nutzen: <b>Blueprint</b></div>
+          </div>
+          <div class="redeem__right">
+            <div class="codeBox" id="codeBox">Blueprint</div>
+            <button class="btn btn--cool btn--tiny" data-copy="codeBox" type="button">Code kopieren</button>
+            <a class="btn btn--primary btn--tiny" href="https://www.newwomanintheshop.com/products/pinterest-blueprint%E2%84%A2-the-asset-workbook" target="_blank" rel="noopener">Zum Blueprint</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__panel">
+        <div class="panel__head">
+          <h2 class="h2">Pin-Setup</h2>
+          <div class="muted">Fülle aus → Preview wird automatisch aktualisiert.</div>
+        </div>
+
+        <div class="panel__body">
+          <div class="grid2">
+            <div class="field">
+              <label for="hook">Hook</label>
+              <textarea id="hook" placeholder="Pinterest ist keine Spielerei. Es ist eine Suchmaschine mit Kasse."></textarea>
+              <div class="hint"><span id="hookCount">0</span>/120</div>
+            </div>
+
+            <div class="field">
+              <label for="benefit">Benefit</label>
+              <textarea id="benefit" placeholder="10 Nischen, die wirklich verkaufen • inkl. 48h Setup."></textarea>
+              <div class="hint"><span id="benefitCount">0</span>/140</div>
+            </div>
+
+            <div class="field">
+              <label for="cta">CTA</label>
+              <input id="cta" type="text" placeholder="Hol dir den Blueprint" />
+              <div class="hint"><span id="ctaCount">0</span>/32</div>
+            </div>
+
+            <div class="field">
+              <label for="subline">Subline (optional)</label>
+              <input id="subline" type="text" placeholder="Self-Study • Offline PWA • Export" />
+              <div class="hint"><span id="sublineCount">0</span>/48</div>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="controls">
+            <div class="field">
+              <label for="style">Style</label>
+              <select id="style">
+                <option value="bold">Bold</option>
+                <option value="clean">Clean</option>
+                <option value="soft">Soft</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="overlay">Overlay</label>
+              <input id="overlay" type="range" min="0" max="100" step="1" value="55" />
+              <div class="hint"><span id="overlayVal">55</span>%</div>
+            </div>
+
+            <div class="field">
+              <label for="logoPos">Brand-Position</label>
+              <select id="logoPos">
+                <option value="bottom">Unten</option>
+                <option value="top">Oben</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label>Bild (optional)</label>
+              <label class="filebtn">
+                Hintergrund hochladen
+                <input id="bgFile" type="file" accept="image/*" />
+              </label>
+              <button class="btn btn--ghost btn--tiny" id="btnRemoveBg" type="button">Bild entfernen</button>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="aiBox">
+            <div class="aiBox__head">
+              <div class="aiBox__title">KI-Boost (optional)</div>
+              <div class="muted">Prompt kopieren → in ChatGPT/Gemini → Output hier rein → „Übernehmen“.</div>
+            </div>
+            <div class="aiBox__grid">
+              <div class="field">
+                <label for="aiOutput">KI-Output</label>
+                <textarea id="aiOutput" placeholder="HOOK: …&#10;BENEFIT: …&#10;CTA: …&#10;SUBLINE: …"></textarea>
+              </div>
+              <div class="aiActions">
+                <button class="btn btn--cool" id="btnApplyAi" type="button">Übernehmen</button>
+                <button class="btn btn--ghost" id="btnClearAi" type="button">Feld leeren</button>
+                <div class="note">
+                  Format:<br>
+                  <b>HOOK:</b> …<br>
+                  <b>BENEFIT:</b> …<br>
+                  <b>CTA:</b> …<br>
+                  <b>SUBLINE:</b> …
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="stage">
+      <div class="stage__left">
+        <div class="card">
+          <div class="card__head">
+            <div>
+              <div class="card__k">Live Preview</div>
+              <div class="card__t">Pinterest Pin (1000×1500)</div>
+            </div>
+            <div class="badges">
+              <span class="pill">2:3</span>
+              <span class="pill">Auto-Fit</span>
+              <span class="pill">PNG</span>
+            </div>
+          </div>
+
+          <div class="canvasWrap">
+            <canvas id="pinCanvas" width="1000" height="1500"></canvas>
+          </div>
+
+          <div class="card__foot">
+            <div class="muted">Text zu lang? Auto-Fit regelt.</div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="stage__right">
+        <div class="card">
+          <div class="card__head">
+            <div>
+              <div class="card__k">Spielfeld</div>
+              <div class="card__t">Blueprint holen + Copy-Ready Texte</div>
+            </div>
+          </div>
+
+          <div class="card__body">
+            <div class="shopCard">
+              <div class="shopCard__title">Pinterest Blueprint™ (gratis, weil App gekauft)</div>
+              <div class="shopCard__sub">Code im Checkout: <b>Blueprint</b></div>
+              <div class="shopCard__row">
+                <div class="codeBox codeBox--small" id="codeBox2">Blueprint</div>
+                <button class="btn btn--cool btn--tiny" data-copy="codeBox2" type="button">Code kopieren</button>
+                <a class="btn btn--primary btn--tiny" href="https://www.newwomanintheshop.com/products/pinterest-blueprint%E2%84%A2-the-asset-workbook" target="_blank" rel="noopener">Zum Shop</a>
+              </div>
+              <div class="shopCard__fine muted">Tipp: Pins verlinken immer auf eine klare Zielseite.</div>
+            </div>
+
+            <div class="out">
+              <div class="out__label">Pinterest Pin Titel</div>
+              <div class="out__box" id="outTitle"></div>
+              <button class="btn btn--ghost btn--tiny" data-copy="outTitle" type="button">Kopieren</button>
+            </div>
+
+            <div class="out">
+              <div class="out__label">Pinterest Beschreibung</div>
+              <div class="out__box" id="outDesc"></div>
+              <button class="btn btn--ghost btn--tiny" data-copy="outDesc" type="button">Kopieren</button>
+            </div>
+
+            <div class="out">
+              <div class="out__label">Board-Name Vorschlag</div>
+              <div class="out__box" id="outBoard"></div>
+              <button class="btn btn--ghost btn--tiny" data-copy="outBoard" type="button">Kopieren</button>
+            </div>
+
+            <div class="divider"></div>
+            <div class="muted small">Brand im Pin: <b>🖤 RE:BELLE™ Media</b><br>Blueprint-Code: <b>Blueprint</b></div>
+          </div>
+        </div>
+
+        <div class="footerCard">
+          <div class="footerCard__logo">🖤 RE:BELLE™ Media</div>
+          <div class="footerCard__tag">The Art of Feeling. Amplified.</div>
+          <div class="footerCard__links">
+            <a href="https://www.newwomanintheshop.com/products/pinterest-blueprint%E2%84%A2-the-asset-workbook" target="_blank" rel="noopener">🖤 Pinterest Blueprint™ (Shop)</a>
+            <a href="https://newwomanintheshop.com" target="_blank" rel="noopener">🖤 newwomanintheshop.com</a>
+            <a href="https://rebellemedia.de" target="_blank" rel="noopener">🖤 rebellemedia.de</a>
+          </div>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <dialog class="dialog" id="aiDialog">
+    <div class="dialog__card">
+      <h3 class="h3">KI-Prompt (Copy & Paste)</h3>
+      <p class="muted">Prompt in ChatGPT/Gemini einfügen. Output dann oben in „KI-Output“ einfügen.</p>
+      <textarea id="aiPromptBox" class="promptBox" readonly></textarea>
+      <div class="dialog__actions">
+        <button class="btn btn--ghost" id="btnCopyPrompt" type="button">Prompt kopieren</button>
+        <button class="btn btn--primary" id="btnClosePrompt" type="button">Schließen</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
